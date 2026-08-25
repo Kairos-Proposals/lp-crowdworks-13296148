@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | コーポレートサイト基盤 クラウドリフト支援</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0B1D26;
+    --navy-mid:#102A38;
+    --navy-soft:#173B4C;
+    --teal:#4FD1C5;
+    --amber:#F2A65A;
+    --ink-light:#E8F1F2;
+    --ink-dim:#8FA6AF;
+    --line:rgba(79,209,197,0.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--navy-deep);
+    color:var(--ink-light);
+    font-family:'Noto Sans JP',sans-serif;
+    line-height:1.9;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.brand{
+    font-family:'Space Grotesk','Noto Sans JP',sans-serif;
+    letter-spacing:0.02em;
+  }
+  a{color:inherit;text-decoration:none;}
+  .container{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  .grid-bg{
+    background-image:
+      linear-gradient(90deg, var(--line) 1px, transparent 1px),
+      linear-gradient(0deg, var(--line) 1px, transparent 1px);
+    background-size:44px 44px;
+  }
+
+  /* ===== header ===== */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:50;
+    padding:18px 0;
+    background:rgba(11,29,38,0.7);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header .container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .brand{
+    font-size:1.15rem;
+    font-weight:700;
+    color:var(--ink-light);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand span{
+    color:var(--teal);
+  }
+  .brand-mark{
+    width:14px;height:14px;
+    background:linear-gradient(135deg,var(--teal),var(--amber));
+    border-radius:3px;
+    transform:rotate(45deg);
+    flex-shrink:0;
+  }
+  header .tag{
+    font-size:0.72rem;
+    color:var(--ink-dim);
+    border:1px solid var(--line);
+    padding:5px 12px;
+    border-radius:100px;
+    letter-spacing:0.08em;
+  }
+
+  /* ===== hero ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:140px 0 100px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(ellipse at 80% 15%, rgba(79,209,197,0.16), transparent 55%),
+      radial-gradient(ellipse at 10% 85%, rgba(242,166,90,0.10), transparent 50%);
+    pointer-events:none;
+  }
+  .hero .layers{
+    position:absolute;
+    right:-8%;
+    top:50%;
+    transform:translateY(-50%);
+    width:480px;
+    height:480px;
+    pointer-events:none;
+    opacity:0.9;
+  }
+  .layers .plate{
+    position:absolute;
+    left:0;right:0;
+    height:64px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background:linear-gradient(120deg, rgba(23,59,76,0.6), rgba(16,42,56,0.3));
+  }
+  .layers .plate:nth-child(1){top:0;   transform:translateX(60px) skewX(-8deg); border-color:rgba(79,209,197,0.5);}
+  .layers .plate:nth-child(2){top:110px; transform:translateX(20px) skewX(-8deg);}
+  .layers .plate:nth-child(3){top:220px; transform:translateX(-20px) skewX(-8deg); border-color:rgba(242,166,90,0.45);}
+  .layers .plate:nth-child(4){top:330px; transform:translateX(-60px) skewX(-8deg);}
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:680px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:0.8rem;
+    color:var(--teal);
+    letter-spacing:0.15em;
+    margin-bottom:26px;
+    border-left:2px solid var(--teal);
+    padding-left:12px;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 4.6vw, 3.4rem);
+    font-weight:700;
+    color:var(--ink-light);
+    margin-bottom:24px;
+  }
+  .hero h1 .accent{
+    color:var(--teal);
+  }
+  .hero p.lead{
+    color:var(--ink-dim);
+    font-size:1.02rem;
+    max-width:560px;
+    margin-bottom:38px;
+  }
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+  }
+  .meta-chip{
+    font-size:0.82rem;
+    color:var(--ink-light);
+    background:var(--navy-mid);
+    border:1px solid var(--line);
+    padding:9px 16px;
+    border-radius:8px;
+  }
+  .meta-chip b{color:var(--amber);font-weight:600;}
+
+  /* ===== section common ===== */
+  section{
+    padding:110px 0;
+    position:relative;
+  }
+  .section-head{
+    margin-bottom:56px;
+    max-width:680px;
+  }
+  .section-num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:0.85rem;
+    color:var(--teal);
+    letter-spacing:0.2em;
+    margin-bottom:14px;
+    display:block;
+  }
+  .section-head h2{
+    font-size:clamp(1.6rem,3vw,2.2rem);
+    font-weight:600;
+    color:var(--ink-light);
+  }
+  .section-head p{
+    color:var(--ink-dim);
+    margin-top:16px;
+    font-size:0.98rem;
+  }
+
+  /* ===== understanding ===== */
+  .understand{
+    background:var(--navy-mid);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .understand-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+    align-items:start;
+  }
+  .understand-card{
+    background:var(--navy-soft);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:34px 32px;
+  }
+  .understand-card p{
+    color:var(--ink-light);
+    font-size:0.98rem;
+    margin-bottom:16px;
+  }
+  .understand-card p:last-child{margin-bottom:0;}
+  .keyword-list{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+  }
+  .keyword-item{
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+  }
+  .keyword-dot{
+    width:10px;height:10px;
+    margin-top:7px;
+    background:var(--teal);
+    border-radius:50%;
+    flex-shrink:0;
+    box-shadow:0 0 0 4px rgba(79,209,197,0.15);
+  }
+  .keyword-item h3{
+    font-size:1rem;
+    color:var(--ink-light);
+    margin-bottom:6px;
+    font-weight:600;
+  }
+  .keyword-item p{
+    color:var(--ink-dim);
+    font-size:0.9rem;
+  }
+
+  /* ===== value cards ===== */
+  .value-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  .value-card{
+    background:linear-gradient(160deg, var(--navy-soft), var(--navy-mid));
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:32px 26px;
+    position:relative;
+    overflow:hidden;
+    transition:transform 0.35s ease, border-color 0.35s ease;
+  }
+  .value-card:hover{
+    transform:translateY(-8px);
+    border-color:var(--teal);
+  }
+  .value-card::after{
+    content:"";
+    position:absolute;
+    right:-30px;bottom:-30px;
+    width:110px;height:110px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(79,209,197,0.14), transparent 70%);
+  }
+  .value-index{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:0.78rem;
+    color:var(--amber);
+    letter-spacing:0.1em;
+    margin-bottom:18px;
+    display:block;
+  }
+  .value-card h3{
+    font-size:1.08rem;
+    font-weight:600;
+    color:var(--ink-light);
+    margin-bottom:12px;
+  }
+  .value-card p{
+    color:var(--ink-dim);
+    font-size:0.9rem;
+  }
+  .value-card.wide{grid-column:span 1;}
+
+  /* ===== schedule ===== */
+  .schedule{
+    background:var(--navy-mid);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .timeline{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    margin-top:60px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    top:19px;
+    left:0;right:0;
+    height:2px;
+    background:linear-gradient(90deg, var(--teal), var(--amber));
+    opacity:0.4;
+  }
+  .t-step{
+    position:relative;
+    flex:1;
+    padding:0 12px;
+    text-align:left;
+  }
+  .t-node{
+    width:40px;height:40px;
+    border-radius:50%;
+    background:var(--navy-deep);
+    border:2px solid var(--teal);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:0.9rem;
+    color:var(--teal);
+    margin-bottom:22px;
+    position:relative;
+    z-index:2;
+  }
+  .t-step h3{
+    font-size:0.98rem;
+    color:var(--ink-light);
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  .t-step p{
+    color:var(--ink-dim);
+    font-size:0.84rem;
+  }
+  .t-step .dur{
+    display:inline-block;
+    margin-top:10px;
+    font-size:0.74rem;
+    color:var(--amber);
+    letter-spacing:0.05em;
+  }
+
+  /* ===== closing ===== */
+  .closing{
+    text-align:center;
+    padding:130px 0 140px;
+    position:relative;
+  }
+  .closing::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 50% 20%, rgba(79,209,197,0.14), transparent 60%);
+    pointer-events:none;
+  }
+  .closing-inner{position:relative;z-index:2;max-width:640px;margin:0 auto;}
+  .closing h2{
+    font-size:clamp(1.6rem,3.4vw,2.3rem);
+    color:var(--ink-light);
+    margin-bottom:20px;
+    font-weight:600;
+  }
+  .closing p{
+    color:var(--ink-dim);
+    margin-bottom:44px;
+    font-size:0.98rem;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:linear-gradient(120deg, var(--teal), #2fb3a6);
+    color:var(--navy-deep);
+    font-weight:700;
+    padding:17px 46px;
+    border-radius:100px;
+    font-size:1rem;
+    letter-spacing:0.02em;
+    box-shadow:0 12px 30px rgba(79,209,197,0.25);
+    transition:transform 0.25s ease;
+  }
+  .cta-btn:hover{transform:translateY(-3px);}
+  .closing .sub-note{
+    margin-top:26px;
+    font-size:0.8rem;
+    color:var(--ink-dim);
+  }
+
+  footer{
+    padding:36px 0;
+    text-align:center;
+    border-top:1px solid var(--line);
+    color:var(--ink-dim);
+    font-size:0.78rem;
+  }
+
+  @media (max-width:860px){
+    .understand-grid{grid-template-columns:1fr;gap:36px;}
+    .value-grid{grid-template-columns:1fr 1fr;}
+    .timeline{flex-direction:column;gap:34px;}
+    .timeline::before{
+      top:0;bottom:0;left:19px;right:auto;width:2px;height:auto;
+      background:linear-gradient(180deg, var(--teal), var(--amber));
+    }
+    .t-step{padding-left:56px;}
+    .t-node{position:absolute;left:0;top:0;}
+    .hero .layers{display:none;}
+  }
+  @media (max-width:560px){
+    .value-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:2rem;}
+    section{padding:80px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="brand"><span class="brand-mark"></span>Kairos<span>&nbsp;Proposal</span></div>
+    <div class="tag">JOB ID : JA-086973</div>
+  </div>
+</header>
+
+<section class="hero grid-bg">
+  <div class="layers">
+    <div class="plate"></div>
+    <div class="plate"></div>
+    <div class="plate"></div>
+    <div class="plate"></div>
+  </div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="eyebrow">KAIROS FROM WEB制作・システム開発チーム</div>
+      <h1>基盤は、<span class="accent">静かに、しかし確実に</span><br>次の時代へ架け替える。</h1>
+      <p class="lead">
+        大手電機製造企業様のコーポレートサイトという「止められないインフラ」を、
+        AWS × Terraform によるクラウドリフトへ。見えないところで支える仕事だからこそ、
+        私たちKairosは丁寧な設計と検証で応えます。
+      </p>
+      <div class="meta-row">
+        <div class="meta-chip">想定単価 <b>70〜80万円/月</b></div>
+        <div class="meta-chip">稼働 <b>160時間/月</b></div>
+        <div class="meta-chip">形態 <b>フルリモート</b></div>
+        <div class="meta-chip">技術 <b>AWS / Terraform</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="understand">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">01 / UNDERSTANDING</span>
+      <h2>この案件、私たちはこう理解しています</h2>
+      <p>単なる「移行作業」ではなく、企業の顔であるコーポレートサイトを、事故なく・止めずに未来の基盤へ乗せ替える仕事だと考えています。</p>
+    </div>
+    <div class="understand-grid">
+      <div class="understand-card">
+        <p>
+          大手電機製造企業様のコーポレートサイトは、企業ブランドそのものです。
+          その基盤をクラウドへリフトするということは、単純な「サーバー引っ越し」ではなく、
+          可用性・セキュリティ・変更履歴の透明性まで含めた再構築であると理解しています。
+        </p>
+        <p>
+          Terraformでのコード化は、属人化を防ぎ、将来の運用者にも意図が伝わる基盤を残すこと。
+          今回の募集内容にある「経験1〜2年程度」というレンジは、慎重に、しかし着実に前へ進める
+          体制が求められていることの表れだと受け止めています。
+        </p>
+        <p>
+          月160時間・フルリモートという継続的な関わり方だからこそ、
+          単発の実装で終わらせず、成長し続けるIaC資産として基盤を育てていく提案をいたします。
+        </p>
+      </div>
+      <div class="keyword-list">
+        <div class="keyword-item">
+          <span class="keyword-dot"></span>
+          <div>
+            <h3>止められないサイト</h3>
+            <p>企業の顔であるコーポレートサイトを、無停止・低リスクで移行する慎重さ。</p>
+          </div>
+        </div>
+        <div class="keyword-item">
+          <span class="keyword-dot"></span>
+          <div>
+            <h3>コード化された基盤</h3>
+            <p>Terraformによる構成管理で、誰が見ても意図が分かるインフラへ。</p>
+          </div>
+        </div>
+        <div class="keyword-item">
+          <span class="keyword-dot"></span>
+          <div>
+            <h3>継続前提の関わり方</h3>
+            <p>単発の移行ではなく、月次で成長させていく運用パートナーシップ。</p>
+          </div>
+        </div>
+        <div class="keyword-item">
+          <span class="keyword-dot"></span>
+          <div>
+            <h3>大手企業水準の丁寧さ</h3>
+            <p>変更管理・レビュー・ドキュメント整備まで含めた品質基準。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="value">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">02 / VALUE</span>
+      <h2>Kairosが提供できる価値</h2>
+      <p>Web制作とシステム開発の両輪を持つチームだからこそ、コーポレートサイトの「見た目」と「基盤」を同じ解像度で扱えます。</p>
+    </div>
+    <div class="value-grid">
+      <div class="value-card">
+        <span class="value-index">VALUE 01</span>
+        <h3>安全第一のリフト設計</h3>
+        <p>現行構成を精査し、ダウンタイムを最小化した段階的な移行計画をTerraformコードとして設計します。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-index">VALUE 02</span>
+        <h3>再現性あるIaC資産</h3>
+        <p>環境差異を排除したモジュール設計で、誰が運用しても同じ結果になる基盤を構築します。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-index">VALUE 03</span>
+        <h3>コーポレートサイト特化の視点</h3>
+        <p>Web制作チームとしての知見を活かし、CMSやコンテンツ更新フローとの相性まで考慮します。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-index">VALUE 04</span>
+        <h3>丁寧なドキュメント文化</h3>
+        <p>構成図・移行手順・運用ルールを言語化し、大手企業の稟議・監査にも耐える資料を残します。</p>
+      </div>
+      <div class="value-card">
+        <span class="value-index">VALUE 05</span>
+        <h3>継続的な伴走</h3>
+        <p>月次160時間の稼働の中で、リフト後の改善提案・コスト最適化まで見据えて動きます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-num">03 / PROCESS</span>
+      <h2>進め方のイメージ</h2>
+      <p>いきなり大きく変えるのではなく、現状把握から小さく検証し、確実に本移行へつなげます。</p>
+    </div>
+    <div class="timeline">
+      <div class="t-step">
+        <div class="t-node">01</div>
+        <h3>現状ヒアリング・調査</h3>
+        <p>現行インフラ構成、既存コーポレートサイトの依存関係を洗い出します。</p>
+        <span class="dur">Week 1-2</span>
+      </div>
+      <div class="t-step">
+        <div class="t-node">02</div>
+        <h3>移行設計・IaC化</h3>
+        <p>AWS構成案とTerraformコードを設計し、レビューを重ねます。</p>
+        <span class="dur">Week 3-5</span>
+      </div>
+      <div class="t-step">
+        <div class="t-node">03</div>
+        <h3>検証環境での移行</h3>
+        <p>本番前の検証環境でリフトを実施し、動作・性能を確認します。</p>
+        <span class="dur">Week 6-7</span>
+      </div>
+      <div class="t-step">
+        <div class="t-node">04</div>
+        <h3>本番移行・切替</h3>
+        <p>影響を最小化したタイミングで本番切替を実施します。</p>
+        <span class="dur">Week 8</span>
+      </div>
+      <div class="t-step">
+        <div class="t-node">05</div>
+        <h3>安定運用・継続改善</h3>
+        <p>移行後もモニタリングしながら、継続的に基盤を改善していきます。</p>
+        <span class="dur">以降 継続</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing grid-bg">
+  <div class="container closing-inner">
+    <h2>まずは、現状の基盤について<br>お話を聞かせてください。</h2>
+    <p>
+      大手電機製造企業様の大切なコーポレートサイトだからこそ、
+      焦らず、しかし着実に。Kairosが、基盤の架け替えを丁寧に支援します。
+    </p>
+    <a href="#" class="cta-btn">Kairosに相談してみる</a>
+    <div class="sub-note">JOB ID: JA-086973 ／ AWS・Terraformによるクラウドリフト支援業務のご提案</div>
+  </div>
+</section>
+
+<footer>
+  © Kairos — Web制作・システム開発チーム
+</footer>
+
+</body>
+</html>
